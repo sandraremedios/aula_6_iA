@@ -1,273 +1,304 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Identificador de Patrimônio - Pará</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro de Patrimônio - Pará</title>
 
-  <style>
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-      font-family: Arial, Helvetica, sans-serif;
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f1f5f9;
+    padding:40px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+    color:#003366;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 2px 12px rgba(0,0,0,0.08);
+}
+
+.formulario{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+input, select{
+    padding:14px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
+}
+
+button{
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    background:#0055aa;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#003f7f;
+}
+
+.tabela{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:30px;
+}
+
+.tabela th{
+    background:#0055aa;
+    color:white;
+    padding:14px;
+    text-align:left;
+}
+
+.tabela td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+}
+
+.tag{
+    color:white;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.cadeira{
+    background:#2e7d32;
+}
+
+.mesa{
+    background:#1565c0;
+}
+
+.armario{
+    background:#6a1b9a;
+}
+
+.outro{
+    background:#ef6c00;
+}
+
+@media(max-width:700px){
+
+    .formulario{
+        grid-template-columns:1fr;
     }
 
-    body{
-      background:#f4f6f9;
-      padding:40px;
-    }
+}
 
-    .container{
-      max-width:900px;
-      margin:auto;
-    }
-
-    h1{
-      text-align:center;
-      margin-bottom:30px;
-      color:#003366;
-    }
-
-    .box{
-      background:white;
-      padding:25px;
-      border-radius:12px;
-      box-shadow:0 2px 10px rgba(0,0,0,0.1);
-    }
-
-    .search{
-      display:flex;
-      gap:10px;
-      margin-bottom:20px;
-    }
-
-    input{
-      flex:1;
-      padding:14px;
-      border:1px solid #ccc;
-      border-radius:8px;
-      font-size:16px;
-    }
-
-    button{
-      padding:14px 22px;
-      border:none;
-      border-radius:8px;
-      background:#0055aa;
-      color:white;
-      cursor:pointer;
-      font-size:16px;
-    }
-
-    button:hover{
-      background:#003f7f;
-    }
-
-    .resultado{
-      margin-top:20px;
-    }
-
-    .card{
-      border-left:6px solid #0055aa;
-      background:#f9fbff;
-      padding:20px;
-      border-radius:10px;
-      margin-bottom:15px;
-    }
-
-    .card h2{
-      color:#003366;
-      margin-bottom:10px;
-    }
-
-    .linha{
-      margin:8px 0;
-    }
-
-    .label{
-      font-weight:bold;
-      color:#333;
-    }
-
-    .categoria{
-      display:inline-block;
-      padding:6px 12px;
-      border-radius:20px;
-      color:white;
-      font-size:14px;
-      margin-top:10px;
-    }
-
-    .cadeira{
-      background:#2e7d32;
-    }
-
-    .mesa{
-      background:#1565c0;
-    }
-
-    .armario{
-      background:#6a1b9a;
-    }
-
-    .informatica{
-      background:#ef6c00;
-    }
-
-    .nao-encontrado{
-      background:#ffebee;
-      color:#c62828;
-      padding:15px;
-      border-radius:8px;
-    }
-  </style>
+</style>
 </head>
 <body>
 
-  <div class="container">
+<div class="container">
 
     <h1>Patrimônio Público Estadual do Pará</h1>
 
-    <div class="box">
+    <div class="card">
 
-      <div class="search">
-        <input
-          type="text"
-          id="tombo"
-          placeholder="Digite o número do tombo"
-        />
+        <div class="formulario">
 
-        <button onclick="buscarPatrimonio()">
-          Identificar
+            <input
+                type="text"
+                id="tombo"
+                placeholder="Número do Tombo"
+            >
+
+            <input
+                type="text"
+                id="descricao"
+                placeholder="Descrição do Objeto"
+            >
+
+            <select id="categoria">
+
+                <option value="">Selecione a Categoria</option>
+
+                <option value="Mesa">Mesa</option>
+
+                <option value="Cadeira">Cadeira</option>
+
+                <option value="Armário">Armário</option>
+
+                <option value="Outro">Outro</option>
+
+            </select>
+
+            <input
+                type="text"
+                id="local"
+                placeholder="Localização"
+            >
+
+        </div>
+
+        <br>
+
+        <button onclick="adicionarPatrimonio()">
+            Adicionar Patrimônio
         </button>
-      </div>
 
-      <div class="resultado" id="resultado"></div>
+        <table class="tabela">
+
+            <thead>
+
+                <tr>
+                    <th>Tombo</th>
+                    <th>Descrição</th>
+                    <th>Categoria</th>
+                    <th>Localização</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="listaPatrimonio">
+
+            </tbody>
+
+        </table>
 
     </div>
-  </div>
 
-  <script>
+</div>
 
-    // Base simulada de patrimônios
-    const patrimonios = [
+<script>
 
-      {
-        tombo: "PA-1001",
-        descricao: "Cadeira Executiva Giratória",
-        categoria: "Cadeira",
-        local: "SEDUC - Belém",
-        responsavel: "Carlos Silva"
-      },
+const lista = [];
 
-      {
-        tombo: "PA-1002",
-        descricao: "Mesa de Escritório MDF",
-        categoria: "Mesa",
-        local: "SESPA - Ananindeua",
-        responsavel: "Maria Souza"
-      },
+function adicionarPatrimonio(){
 
-      {
-        tombo: "PA-1003",
-        descricao: "Armário de Aço 2 Portas",
-        categoria: "Armário",
-        local: "SEGUP - Marabá",
-        responsavel: "João Almeida"
-      },
-
-      {
-        tombo: "PA-1004",
-        descricao: "Notebook Dell Latitude",
-        categoria: "Informática",
-        local: "SEFA - Santarém",
-        responsavel: "Fernanda Lima"
-      }
-
-    ];
-
-    function buscarPatrimonio(){
-
-      const tombo = document
+    const tombo = document
         .getElementById("tombo")
         .value
-        .trim()
-        .toUpperCase();
+        .trim();
 
-      const resultado = document.getElementById("resultado");
+    const descricao = document
+        .getElementById("descricao")
+        .value
+        .trim();
 
-      const item = patrimonios.find(
-        p => p.tombo === tombo
-      );
+    const categoria = document
+        .getElementById("categoria")
+        .value;
 
-      if(item){
+    const local = document
+        .getElementById("local")
+        .value
+        .trim();
 
-        let classeCategoria = "";
-
-        switch(item.categoria.toLowerCase()){
-
-          case "cadeira":
-            classeCategoria = "cadeira";
-            break;
-
-          case "mesa":
-            classeCategoria = "mesa";
-            break;
-
-          case "armário":
-            classeCategoria = "armario";
-            break;
-
-          default:
-            classeCategoria = "informatica";
-        }
-
-        resultado.innerHTML = `
-          <div class="card">
-
-            <h2>Patrimônio Identificado</h2>
-
-            <div class="linha">
-              <span class="label">Tombo:</span>
-              ${item.tombo}
-            </div>
-
-            <div class="linha">
-              <span class="label">Descrição:</span>
-              ${item.descricao}
-            </div>
-
-            <div class="linha">
-              <span class="label">Local:</span>
-              ${item.local}
-            </div>
-
-            <div class="linha">
-              <span class="label">Responsável:</span>
-              ${item.responsavel}
-            </div>
-
-            <div class="categoria ${classeCategoria}">
-              ${item.categoria}
-            </div>
-
-          </div>
-        `;
-
-      } else {
-
-        resultado.innerHTML = `
-          <div class="nao-encontrado">
-            Nenhum patrimônio encontrado para o tombo informado.
-          </div>
-        `;
-      }
+    if(
+        tombo === "" ||
+        descricao === "" ||
+        categoria === "" ||
+        local === ""
+    ){
+        alert("Preencha todos os campos.");
+        return;
     }
 
-  </script>
+    lista.push({
+        tombo,
+        descricao,
+        categoria,
+        local
+    });
+
+    atualizarTabela();
+
+    limparCampos();
+}
+
+function atualizarTabela(){
+
+    const tbody = document.getElementById("listaPatrimonio");
+
+    tbody.innerHTML = "";
+
+    lista.forEach(item => {
+
+        let classe = "";
+
+        switch(item.categoria){
+
+            case "Mesa":
+                classe = "mesa";
+                break;
+
+            case "Cadeira":
+                classe = "cadeira";
+                break;
+
+            case "Armário":
+                classe = "armario";
+                break;
+
+            default:
+                classe = "outro";
+        }
+
+        tbody.innerHTML += `
+
+            <tr>
+
+                <td>${item.tombo}</td>
+
+                <td>${item.descricao}</td>
+
+                <td>
+                    <span class="tag ${classe}">
+                        ${item.categoria}
+                    </span>
+                </td>
+
+                <td>${item.local}</td>
+
+            </tr>
+
+        `;
+    });
+
+}
+
+function limparCampos(){
+
+    document.getElementById("tombo").value = "";
+    document.getElementById("descricao").value = "";
+    document.getElementById("categoria").value = "";
+    document.getElementById("local").value = "";
+
+}
+
+</script>
 
 </body>
 </html>
-```
+
+      
